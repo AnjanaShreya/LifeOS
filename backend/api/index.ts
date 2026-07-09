@@ -17,12 +17,21 @@ app.use(cors({
 // Enable JSON request parsing
 app.use(express.json());
 
-// Mount API Router under '/api' prefix
+// Mount API Router under both '/api' and '/' to handle Vercel path-prefix stripping variations
 app.use("/api", apiRouter);
+app.use("/", apiRouter);
 
-// Health check endpoint
-app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", service: "LifeOS Life Management on Vercel Serverless", timestamp: new Date().toISOString() });
-});
+// Health check handler
+const handleHealth = (req: express.Request, res: express.Response) => {
+  res.json({ 
+    status: "ok", 
+    service: "LifeOS Life Management on Vercel Serverless", 
+    timestamp: new Date().toISOString() 
+  });
+};
+
+app.get("/api/health", handleHealth);
+app.get("/health", handleHealth);
+app.get("/", handleHealth);
 
 export default app;
