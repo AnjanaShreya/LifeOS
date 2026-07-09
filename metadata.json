@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Life Management",
+  "description": "An AI-powered personal life and knowledge management platform featuring finance tracking, workspaces, secure note-taking, and intelligent assistant summaries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

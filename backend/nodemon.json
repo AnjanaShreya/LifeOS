@@ -1,0 +1,5 @@
+{
+  "watch": ["server.ts", "controllers", "routes", "db", "utils", "middleware"],
+  "ext": "ts,json",
+  "exec": "npx tsx server.ts"
+}

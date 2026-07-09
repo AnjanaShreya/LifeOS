@@ -1,0 +1,112 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String        @id
+  email        String        @unique
+  passwordHash String
+  name         String
+  profilePic   String?
+  tier         String        @default("Free")
+  currency     String?       @default("USD")
+  createdAt    DateTime      @default(now())
+  workspaces   Workspace[]
+  financeItems FinanceItem[]
+  notes        Note[]
+  links        SavedLink[]
+  documents    DocumentMeta[]
+  reminders    Reminder[]
+}
+
+model Workspace {
+  id          String         @id
+  userId      String
+  name        String
+  description String
+  icon        String
+  color       String
+  isDefault   Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notes       Note[]
+  links       SavedLink[]
+  documents   DocumentMeta[]
+}
+
+model FinanceItem {
+  id                   String   @id
+  userId               String
+  type                 String   // expense, bill, recurring, subscription, insurance, income
+  title                String   // encrypted
+  amount               Float
+  category             String
+  dueDate              String?
+  date                 String
+  frequency            String?
+  status               String?
+  description          String?  // encrypted
+  isEncrypted          Boolean  @default(true)
+  refundExpectedAmount Float?
+  refundExpectedDate   String?
+  refundReason         String?
+  refundReceived       Boolean?
+  refundReceivedAmount Float?
+  refundReceivedDate   String?
+  refundRefNumber      String?
+  refundNotes          String?
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Note {
+  id          String    @id
+  userId      String
+  workspaceId String
+  title       String
+  content     String
+  tags        String[]  // PostgreSQL native string array
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model SavedLink {
+  id          String    @id
+  userId      String
+  workspaceId String
+  title       String
+  url         String
+  logoUrl     String?
+  savedAt     DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model DocumentMeta {
+  id          String    @id
+  userId      String
+  workspaceId String
+  fileName    String
+  fileType    String
+  fileSize    String
+  uploadedAt  DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Reminder {
+  id          String   @id
+  userId      String
+  title       String
+  dueDate     String
+  isCompleted Boolean  @default(false)
+  category    String
+  amount      Float?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

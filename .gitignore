@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+# Ignore environment variables
+.env
+
+# Ignore AI Studio configuration
+.aistudio/
+
+# Ignore local database folder
+data/
