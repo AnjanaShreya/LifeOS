@@ -11,8 +11,21 @@ async function startServer() {
   const PORT = process.env.PORT || 3000;
 
   // Enable CORS
+  const allowedOrigins = [
+    "http://localhost:5173",
+    "capacitor://localhost",
+    "http://localhost",
+    "https://life-os-orcin-alpha.vercel.app",
+    "https://life-os-orcin-alpha.vercel.app/",
+    "https://life-os-backend-zeta.vercel.app",
+    "https://life-os-backend-zeta.vercel.app/"
+  ];
+  if (process.env.CORS_ORIGIN) {
+    allowedOrigins.push(...process.env.CORS_ORIGIN.split(","));
+  }
+
   app.use(cors({
-    origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(",") : "*",
+    origin: allowedOrigins,
     credentials: true
   }));
 

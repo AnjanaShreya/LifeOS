@@ -156,7 +156,13 @@ export const NexusProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       ...(token ? { "Authorization": `Bearer ${token}` } : {}),
       ...options.headers,
     };
-    const response = await fetch(endpoint, { ...options, headers });
+    const baseUrl = import.meta.env.VITE_API_URL || "";
+    // Clean up trailing slash from baseUrl and leading slash from endpoint to avoid double slashes
+    const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+    const cleanEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
+    const targetUrl = endpoint.startsWith("http") ? endpoint : `${cleanBaseUrl}${cleanEndpoint}`;
+
+    const response = await fetch(targetUrl, { ...options, headers });
     if (!response.ok) {
       const errData = await response.json().catch(() => ({}));
       throw new Error(errData.error || `HTTP error! status: ${response.status}`);

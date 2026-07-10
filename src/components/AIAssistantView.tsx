@@ -111,7 +111,10 @@ export const AIAssistantView: React.FC = () => {
         content: h.content
       }));
 
-      const response = await fetch("/api/ai/chat", {
+      const baseUrl = import.meta.env.VITE_API_URL || "";
+      const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+
+      const response = await fetch(`${cleanBaseUrl}/api/ai/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
