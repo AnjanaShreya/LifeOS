@@ -15,6 +15,8 @@ async function startServer() {
     "http://localhost:5173",
     "capacitor://localhost",
     "http://localhost",
+    "https://localhost",
+    "https://localhost/",
     "https://life-os-orcin-alpha.vercel.app",
     "https://life-os-orcin-alpha.vercel.app/",
     "https://life-os-backend-zeta.vercel.app",
